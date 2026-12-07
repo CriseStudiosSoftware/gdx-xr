@@ -1,0 +1,55 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Ideally with one of the examples or a small code snippet.
+      placeholder: |
+        1. Run `./gradlew :examples:spinning-cube:lwjgl3:run`
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Quest standalone
+        - Desktop with Meta Horizon Link
+        - Desktop with SteamVR
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: headset
+    attributes:
+      label: Headset
+      placeholder: e.g. Quest 3, Quest 2, Valve Index
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: gdx-xr, libGDX, and the runtime or Horizon OS version if you know it.
+      placeholder: gdx-xr 0.1.0, libGDX 1.14.2, Horizon OS v77
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log output
+      description: |
+        The console output on desktop, or `adb logcat -s gdx-xr OpenXR AndroidRuntime` on the Quest.
+        gdx-xr logs the runtime, extensions and session states at startup.
+      render: text

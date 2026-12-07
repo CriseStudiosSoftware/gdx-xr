@@ -145,7 +145,7 @@ gdx-xr is at version 0.1.0 and still young, so the API may change before 1.0. Pl
 - Linux and macOS support for the desktop backend
 - `Gdx.net` on the Quest
 
-Bug reports and pull requests are welcome.
+Bug reports and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Building from source
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: libGDX Discord
+    url: https://libgdx.com/community/discord/
+    about: General questions about libGDX and quick help
