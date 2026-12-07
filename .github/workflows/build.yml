@@ -35,7 +35,8 @@ jobs:
           retention-days: 7
 
   dependencies:
-    # Reports the resolved Gradle dependencies to GitHub for Dependabot alerts.
+    # Reports the dependencies that end up in the libraries and apps to GitHub for Dependabot alerts.
+    # Build tooling (the Android Gradle plugin and its own dependencies) is left out.
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
@@ -49,3 +50,5 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/dependency-submission@v6
+        with:
+          dependency-graph-include-configurations: '.*[Rr]untimeClasspath'
