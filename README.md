@@ -3,6 +3,7 @@
 OpenXR support for [libGDX](https://libgdx.com). Build VR games with the libGDX APIs you already know
 and run them on Meta Quest headsets, either standalone or on a PC through Meta Horizon Link or SteamVR.
 
+[![Build](https://github.com/CriseStudiosSoftware/gdx-xr/actions/workflows/build.yml/badge.svg)](https://github.com/CriseStudiosSoftware/gdx-xr/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![JitPack](https://jitpack.io/v/CriseStudiosSoftware/gdx-xr.svg)](https://jitpack.io/#CriseStudiosSoftware/gdx-xr)
 
