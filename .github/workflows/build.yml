@@ -22,7 +22,17 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # The runner image ships the Android SDK. AGP installs the NDK and CMake versions it needs.
+      # Install the NDK and CMake up front, with retries. Letting AGP download them during the build
+      # occasionally fails with a broken download.
+      - name: Install NDK and CMake
+        run: |
+          for i in 1 2 3; do
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null && exit 0
+            echo "Install failed, retrying ($i)"
+            sleep 10
+          done
+          exit 1
+
       - name: Build and test
         run: ./gradlew build
 
@@ -48,6 +58,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      # Install the NDK and CMake up front, with retries. Letting AGP download them during the build
+      # occasionally fails with a broken download.
+      - name: Install NDK and CMake
+        run: |
+          for i in 1 2 3; do
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null && exit 0
+            echo "Install failed, retrying ($i)"
+            sleep 10
+          done
+          exit 1
 
       - uses: gradle/actions/dependency-submission@v6
         with:
