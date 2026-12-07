@@ -1,0 +1,89 @@
+// Root build: shared settings for all modules.
+
+plugins {
+  id 'com.android.library' apply false
+  id 'com.android.application' apply false
+}
+
+// Plain Java modules (the Android modules are configured by the Android Gradle plugin instead).
+def javaModules = [':core', ':lwjgl3', ':examples:spinning-cube:core', ':examples:spinning-cube:lwjgl3',
+  ':examples:orb-popper:core', ':examples:orb-popper:lwjgl3']
+
+subprojects {
+  // The example modules reuse the names core/lwjgl3/android: give them their own group so Gradle
+  // does not mistake them for the library modules.
+  group = path.startsWith(':examples:') ? "${rootProject.property('group')}.examples" : rootProject.property('group')
+  version = rootProject.property('projectVersion')
+
+  repositories {
+    google()
+    mavenCentral()
+    mavenLocal()
+  }
+}
+
+// Published library modules: artifactId gdx-xr-<module>, POM metadata shared with the Android module.
+ext.gdxXrPom = { pom, Project module ->
+  pom.name = "gdx-xr-${module.name}"
+  pom.description = module.provider { module.description }
+  pom.url = 'https://github.com/CriseStudiosSoftware/gdx-xr'
+  pom.scm {
+    url = 'https://github.com/CriseStudiosSoftware/gdx-xr'
+    connection = 'scm:git:https://github.com/CriseStudiosSoftware/gdx-xr.git'
+  }
+  pom.licenses {
+    license {
+      name = 'The Apache License, Version 2.0'
+      url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+    }
+  }
+}
+
+configure([project(':core'), project(':lwjgl3')]) {
+  apply plugin: 'java-library'
+  apply plugin: 'maven-publish'
+
+  java {
+    withSourcesJar()
+    withJavadocJar()
+  }
+
+  publishing {
+    publications {
+      maven(MavenPublication) {
+        from components.java
+        artifactId = "gdx-xr-${project.name}"
+        pom { p -> rootProject.gdxXrPom(p, project) }
+      }
+    }
+  }
+}
+
+configure(javaModules.collect { project(it) }) {
+  apply plugin: 'java-library'
+
+  java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+  }
+
+  tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 11
+    options.compilerArgs << '-Xlint:all' << '-Xlint:-serial' << '-Xlint:-options'
+  }
+
+  tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+  }
+
+  dependencies {
+    testImplementation platform("org.junit:junit-bom:$junitVersion")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  }
+
+  tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+  }
+}

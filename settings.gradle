@@ -1,0 +1,27 @@
+pluginManagement {
+  repositories {
+    google()
+    mavenCentral()
+    gradlePluginPortal()
+  }
+  plugins {
+    id 'com.android.library' version agpVersion
+    id 'com.android.application' version agpVersion
+  }
+}
+
+plugins {
+  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+
+rootProject.name = 'gdx-xr'
+
+include 'core'
+include 'lwjgl3'
+include 'android'
+include 'examples:spinning-cube:core'
+include 'examples:spinning-cube:lwjgl3'
+include 'examples:spinning-cube:android'
+include 'examples:orb-popper:core'
+include 'examples:orb-popper:lwjgl3'
+include 'examples:orb-popper:android'

@@ -1,0 +1,8 @@
+// Platform-independent game code of the spinning-cube example.
+base {
+  archivesName = 'spinning-cube-core'
+}
+
+dependencies {
+  api project(':core')
+}

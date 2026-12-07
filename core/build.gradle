@@ -1,0 +1,7 @@
+// Pure Java API, no platform code.
+description = 'gdx-xr core API: XrApplicationListener, XrInput, XrSession, eye cameras'
+dependencies {
+  api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  // Some libGDX math (Matrix4.prj, used by Frustum.update) is native: load gdx natives in tests.
+  testRuntimeOnly "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}

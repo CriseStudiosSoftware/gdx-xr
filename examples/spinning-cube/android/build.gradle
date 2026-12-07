@@ -1,0 +1,60 @@
+// Quest 3 standalone launcher.
+// Install + start: ./gradlew :examples:spinning-cube:android:installDebug
+//   adb shell am start -n com.crisestudios.gdx.xr.examples.cube/.android.SpinningCubeActivity
+plugins {
+  id 'com.android.application'
+}
+
+android {
+  namespace = 'com.crisestudios.gdx.xr.examples.cube.android'
+  compileSdk = androidCompileSdk as int
+  ndkVersion = androidNdkVersion
+
+  defaultConfig {
+    applicationId = 'com.crisestudios.gdx.xr.examples.cube'
+    minSdk = androidMinSdk as int
+    targetSdk = androidTargetSdk as int
+    // Every store upload needs a higher versionCode than the last one.
+    versionCode = 1
+    versionName = projectVersion
+    ndk {
+      abiFilters 'arm64-v8a'
+    }
+  }
+
+  sourceSets {
+    main {
+      jniLibs.srcDir(layout.buildDirectory.dir('gdx-natives').get().asFile)
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+  }
+
+  lint {
+    // targetSdk 34 is what the Meta Horizon Store requires for immersive apps (not Google Play's level)
+    disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+  }
+}
+
+apply from: rootProject.file('gradle/android-release.gradle')
+
+configurations {
+  gdxNatives
+}
+
+dependencies {
+  implementation project(':examples:spinning-cube:core')
+  implementation project(':android')
+  gdxNatives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-arm64-v8a"
+}
+
+// libGDX ships its Android natives (libgdx.so) in a jar; extract them into a jniLibs folder.
+def copyGdxNatives = tasks.register('copyGdxNatives', Copy) {
+  from { configurations.gdxNatives.collect { zipTree(it) } }
+  include '*.so'
+  into layout.buildDirectory.dir('gdx-natives/arm64-v8a')
+}
+tasks.named('preBuild') { dependsOn copyGdxNatives }

@@ -1,0 +1,9 @@
+gdx-xr: OpenXR backend for libGDX
+Copyright 2026 CriseStudios
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It uses:
+- libGDX (Apache License 2.0)
+- LWJGL 3 (BSD 3-Clause License)
+- Khronos OpenXR SDK / OpenXR loader for Android (Apache License 2.0 OR MIT)

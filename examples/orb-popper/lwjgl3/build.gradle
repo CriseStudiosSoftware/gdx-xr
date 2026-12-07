@@ -1,0 +1,19 @@
+// Desktop launcher (SteamVR / Meta Horizon Link): ./gradlew :examples:orb-popper:lwjgl3:run
+apply plugin: 'application'
+
+base {
+  archivesName = 'orb-popper-lwjgl3'
+}
+
+// shared assets (sounds) go on the classpath; Gdx.files.internal falls back to it on desktop
+sourceSets.main.resources.srcDir('../assets')
+
+dependencies {
+  implementation project(':examples:orb-popper:core')
+  implementation project(':lwjgl3')
+}
+
+application {
+  applicationName = 'orb-popper'
+  mainClass = 'com.crisestudios.gdx.xr.examples.orbs.lwjgl3.OrbPopperLwjgl3Launcher'
+}

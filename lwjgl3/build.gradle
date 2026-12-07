@@ -1,0 +1,17 @@
+// LWJGL3 desktop backend (Quest Link / SteamVR) using LWJGL's OpenXR bindings. Implemented in Phase 2.
+
+description = 'gdx-xr desktop backend (LWJGL3, OpenXR via SteamVR / Meta Horizon Link)'
+
+def lwjglNatives = ['natives-windows', 'natives-linux']
+
+dependencies {
+  api project(':core')
+  api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+  api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+
+  api platform("org.lwjgl:lwjgl-bom:$lwjgl3Version")
+  api 'org.lwjgl:lwjgl-openxr'
+  lwjglNatives.each { n ->
+    runtimeOnly "org.lwjgl:lwjgl-openxr::$n"
+  }
+}

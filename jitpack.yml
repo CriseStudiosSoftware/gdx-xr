@@ -1,0 +1,6 @@
+# JitPack build (https://jitpack.io). Publishes core, lwjgl3 and android (AAR with libgdxxr.so).
+# Not tried on JitPack yet. The Android module needs NDK 28.2 and CMake 3.22.1; AGP should install them.
+jdk:
+  - openjdk17
+install:
+  - ./gradlew publishToMavenLocal -x test -x lint

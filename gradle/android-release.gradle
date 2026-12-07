@@ -1,0 +1,38 @@
+// Release signing for the example apps (Meta Horizon Store uploads).
+// Apply after the android {} block: apply from: rootProject.file('gradle/android-release.gradle')
+//
+// The keystore and its passwords never go into the repo. Put them in keystore.properties in the
+// project root (gitignored), or pass another file with -PkeystoreProperties=/path/to/file:
+//   storeFile=C:/keys/my-upload-key.jks
+//   storePassword=...
+//   keyAlias=upload
+//   keyPassword=...
+// Without the file, assembleRelease builds an unsigned APK (and says so).
+def propsFile = project.hasProperty('keystoreProperties')
+  ? file(project.property('keystoreProperties'))
+  : rootProject.file('keystore.properties')
+
+android {
+  if (propsFile.exists()) {
+    def props = new Properties()
+    propsFile.withInputStream { props.load(it) }
+    signingConfigs {
+      release {
+        storeFile = file(props.getProperty('storeFile'))
+        storePassword = props.getProperty('storePassword')
+        keyAlias = props.getProperty('keyAlias')
+        keyPassword = props.getProperty('keyPassword')
+        // minSdk >= 24: AGP signs with APK Signature Scheme v2 (what the store expects), no v1 needed
+      }
+    }
+    buildTypes.release.signingConfig = signingConfigs.release
+  } else {
+    logger.info("${project.path}: no ${propsFile.name}, the release APK will be unsigned")
+  }
+  buildTypes {
+    release {
+      debuggable = false
+      minifyEnabled = false
+    }
+  }
+}

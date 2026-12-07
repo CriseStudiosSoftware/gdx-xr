@@ -1,0 +1,16 @@
+// Desktop launcher (Quest Link / SteamVR): ./gradlew :examples:spinning-cube:lwjgl3:run
+apply plugin: 'application'
+
+base {
+  archivesName = 'spinning-cube-lwjgl3'
+}
+
+dependencies {
+  implementation project(':examples:spinning-cube:core')
+  implementation project(':lwjgl3')
+}
+
+application {
+  applicationName = 'spinning-cube'
+  mainClass = 'com.crisestudios.gdx.xr.examples.cube.lwjgl3.SpinningCubeLwjgl3Launcher'
+}

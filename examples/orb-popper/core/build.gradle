@@ -1,0 +1,8 @@
+// Platform-independent game code of the orb-popper example.
+base {
+  archivesName = 'orb-popper-core'
+}
+
+dependencies {
+  api project(':core')
+}
